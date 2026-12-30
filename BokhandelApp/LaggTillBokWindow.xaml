@@ -1,0 +1,75 @@
+﻿
+<Window x:Class="BokhandelApp.LaggTillBokWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lägg till bok"
+        Height="570"
+        Width="450"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <StackPanel Margin="25">
+
+        <TextBlock Text="Registrera ny bok"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <TextBlock Text="ISBN13 *"/>
+        <TextBox x:Name="IsbnTextBox"
+                 MaxLength="13"
+                 Height="28"
+                 Margin="0,0,0,10"/>
+
+        <TextBlock Text="Titel *"/>
+        <TextBox x:Name="TitelTextBox"
+                 Height="28"
+                 Margin="0,0,0,10"/>
+
+        <TextBlock Text="Språk *"/>
+        <TextBox x:Name="SprakTextBox"
+                 Height="28"
+                 Margin="0,0,0,10"/>
+
+        <TextBlock Text="Pris (kr) *"/>
+        <TextBox x:Name="PrisTextBox"
+                 Height="28"
+                 Margin="0,0,0,10"/>
+
+        <TextBlock Text="Utgivningsdatum"/>
+        <DatePicker x:Name="UtgivningsdatumPicker"
+                    Height="28"
+                    Margin="0,0,0,10"/>
+
+        <TextBlock Text="Genre"/>
+        <TextBox x:Name="GenreTextBox"
+                 Height="28"
+                 Margin="0,0,0,10"/>
+
+        <TextBlock Text="Förlag"/>
+        <ComboBox x:Name="ForlagComboBox"
+                  DisplayMemberPath="Namn"
+                  SelectedValuePath="ForlagId"
+                  Height="28"
+                  Margin="0,0,0,15"/>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+
+            <Button Content="Avbryt"
+                    Width="100"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    IsCancel="True"/>
+
+            <Button x:Name="SparaButton"
+                    Content="Spara bok"
+                    Width="100"
+                    Height="35"
+                    Background="#2563EB"
+                    Foreground="White"/>
+
+        </StackPanel>
+
+    </StackPanel>
+</Window>
