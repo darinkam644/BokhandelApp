@@ -28,7 +28,8 @@
             Width="140"
             Height="35"
             Background="#D97706"
-            Foreground="White"/>
+            Foreground="White"
+            Click="RedigeraBok_Click"/>
 
         </StackPanel>
 

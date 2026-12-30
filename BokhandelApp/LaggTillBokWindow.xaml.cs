@@ -17,6 +17,29 @@ namespace BokhandelApp
             SparaButton.Click += SparaButton_Click;
         }
 
+        private Bocker? _valdBok;
+
+        public LaggTillBokWindow(Bocker bok) : this()
+        {
+            _valdBok = bok;
+
+            Title = "Redigera bok";
+            RubrikTextBlock.Text = "Redigera bok";
+
+            IsbnTextBox.Text = bok.Isbn13;
+            IsbnTextBox.IsReadOnly = true;
+
+            TitelTextBox.Text = bok.Titel;
+            SprakTextBox.Text = bok.Sprak;
+            PrisTextBox.Text = bok.Pris.ToString();
+            GenreTextBox.Text = bok.Genre ?? "";
+
+            UtgivningsdatumPicker.SelectedDate =
+                bok.Utgivningsdatum?.ToDateTime(TimeOnly.MinValue);
+
+            SparaButton.Content = "Spara ändringar";
+        }
+
         private async void LaggTillBokWindow_Loaded(
             object sender, RoutedEventArgs e)
         {
@@ -30,6 +53,10 @@ namespace BokhandelApp
                     .ToListAsync();
 
                 ForlagComboBox.ItemsSource = forlag;
+                if (_valdBok != null)
+                {
+                    ForlagComboBox.SelectedValue = _valdBok.ForlagId;
+                }
             }
             catch (Exception ex)
             {
@@ -38,7 +65,7 @@ namespace BokhandelApp
         }
 
         private async void SparaButton_Click(
-            object sender, RoutedEventArgs e)
+    object sender, RoutedEventArgs e)
         {
             string isbn = IsbnTextBox.Text.Trim();
 
@@ -69,42 +96,66 @@ namespace BokhandelApp
             {
                 await using var context = DatabaseHelper.CreateContext();
 
-                bool finnsRedan = await context.Bockers
-                    .AnyAsync(b => b.Isbn13 == isbn);
+                Bocker bok;
 
-                if (finnsRedan)
+                if (_valdBok == null)
                 {
-                    MessageBox.Show("Detta ISBN finns redan.");
-                    return;
+                    // Lägg till ny bok
+                    bool finnsRedan = await context.Bockers
+                        .AnyAsync(b => b.Isbn13 == isbn);
+
+                    if (finnsRedan)
+                    {
+                        MessageBox.Show("Detta ISBN finns redan.");
+                        return;
+                    }
+
+                    bok = new Bocker
+                    {
+                        Isbn13 = isbn
+                    };
+
+                    context.Bockers.Add(bok);
+                }
+                else
+                {
+                    // Redigera befintlig bok
+                    var befintligBok = await context.Bockers
+                        .FirstOrDefaultAsync(
+                            b => b.Isbn13 == _valdBok.Isbn13);
+
+                    if (befintligBok == null)
+                    {
+                        MessageBox.Show("Boken finns inte längre.");
+                        return;
+                    }
+
+                    bok = befintligBok;
                 }
 
-                var bok = new Bocker
-                {
-                    Isbn13 = isbn,
-                    Titel = TitelTextBox.Text.Trim(),
-                    Sprak = SprakTextBox.Text.Trim(),
-                    Pris = pris,
+                bok.Titel = TitelTextBox.Text.Trim();
+                bok.Sprak = SprakTextBox.Text.Trim();
+                bok.Pris = pris;
 
-                    Utgivningsdatum =
-                        UtgivningsdatumPicker.SelectedDate.HasValue
-                        ? DateOnly.FromDateTime(
-                            UtgivningsdatumPicker.SelectedDate.Value)
-                        : null,
+                bok.Utgivningsdatum =
+                    UtgivningsdatumPicker.SelectedDate.HasValue
+                    ? DateOnly.FromDateTime(
+                        UtgivningsdatumPicker.SelectedDate.Value)
+                    : null;
 
-                    Genre = string.IsNullOrWhiteSpace(GenreTextBox.Text)
-                        ? null
-                        : GenreTextBox.Text.Trim(),
+                bok.Genre = string.IsNullOrWhiteSpace(GenreTextBox.Text)
+                    ? null
+                    : GenreTextBox.Text.Trim();
 
-                    ForlagId = ForlagComboBox.SelectedValue is int id
-                        ? id
-                        : null
-                };
-
-                context.Bockers.Add(bok);
+                bok.ForlagId = ForlagComboBox.SelectedValue is int id
+                    ? id
+                    : null;
 
                 await context.SaveChangesAsync();
 
-                MessageBox.Show("Boken har sparats!");
+                MessageBox.Show(_valdBok == null
+                    ? "Boken har sparats!"
+                    : "Boken har uppdaterats!");
 
                 DialogResult = true;
             }

@@ -10,10 +10,11 @@
 
     <StackPanel Margin="25">
 
-        <TextBlock Text="Registrera ny bok"
-                   FontSize="24"
-                   FontWeight="Bold"
-                   Margin="0,0,0,20"/>
+        <TextBlock x:Name="RubrikTextBlock"
+           Text="Registrera ny bok"
+           FontSize="24"
+           FontWeight="Bold"
+           Margin="0,0,0,20"/>
 
         <TextBlock Text="ISBN13 *"/>
         <TextBox x:Name="IsbnTextBox"

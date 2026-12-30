@@ -22,6 +22,24 @@ namespace BokhandelApp
             fonster.ShowDialog();
         }
 
+
+        private void RedigeraBok_Click(
+     object sender, RoutedEventArgs e)
+        {
+            if (BockerDataGrid.SelectedItem is not Models.Bocker valdBok)
+            {
+                MessageBox.Show("Markera en bok i tabellen först.");
+                return;
+            }
+
+            var fonster = new LaggTillBokWindow(valdBok);
+
+            fonster.Owner = this;
+
+            fonster.ShowDialog();
+        }
+
+
         private async void HamtaBocker_Click(
             object sender, RoutedEventArgs e)
         {
