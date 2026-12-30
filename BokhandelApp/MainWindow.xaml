@@ -31,6 +31,14 @@
             Foreground="White"
             Click="RedigeraBok_Click"/>
 
+            <Button Content="Ta bort bok"
+        Width="140"
+        Height="35"
+        Margin="10,0,0,0"
+        Background="#DC2626"
+        Foreground="White"
+        Click="TaBortBok_Click"/>
+            
         </StackPanel>
 
         <DataGrid x:Name="BockerDataGrid"
